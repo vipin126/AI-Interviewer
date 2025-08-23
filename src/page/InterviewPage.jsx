@@ -1,7 +1,11 @@
-import React from 'react';
-import { Sun, Moon } from 'lucide-react';
+import React, { useState } from "react";
+import { Sun } from "lucide-react";
+import CodeMirror from "@uiw/react-codemirror";
+import { cpp } from "@codemirror/lang-cpp";
 
 function InterviewPage() {
+  const [code, setCode] = useState("// Write your C++ code here\n");
+
   return (
     <div className="min-h-screen bg-[#0f172a] text-white font-sans">
       {/* Navbar */}
@@ -39,13 +43,20 @@ function InterviewPage() {
             Implement a function to find the maximum value in an array of integers.
           </p>
 
-          <textarea
-            className="w-full h-56 bg-[#1e293b] border border-gray-700 text-white p-4 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-blue-600"
-            placeholder="Write your code here"
-          ></textarea>
+          {/* ✅ Replaced textarea with CodeMirror */}
+          <CodeMirror
+            value={code}
+            height="300px"
+            theme="dark"
+            extensions={[cpp()]}
+            onChange={(value) => setCode(value)}
+          />
 
           <div className="mt-4 flex justify-end">
-            <button className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md">
+            <button
+              onClick={() => console.log(code)}
+              className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md"
+            >
               Submit
             </button>
           </div>
@@ -53,8 +64,6 @@ function InterviewPage() {
       </main>
     </div>
   );
-    
-
 }
 
 export default InterviewPage;
